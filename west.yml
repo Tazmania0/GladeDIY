@@ -1,0 +1,25 @@
+# Reproducible R23 workspace, independent of the parent ESPHome SDK.
+# Import only modules used by this firmware. setup-sdk.ps1 installs this local
+# manifest; build.ps1 separately checks the resolved SDK/add-on versions.
+manifest:
+  version: "0.13"
+  projects:
+    - name: ncs-zigbee
+      url: https://github.com/nrfconnect/ncs-zigbee
+      revision: bc7863e99cbbe121d8755bc49586e977cd46d032 # v1.4.0
+      import:
+        name-allowlist:
+          - nrf
+          - zephyr
+          - nrfxlib
+          - hal_nordic
+          - cmsis
+          - cmsis_6
+          - mbedtls
+          - oberon-psa-crypto
+          - tf-psa-crypto
+          - segger
+          - zcbor
+          - mcuboot
+  self:
+    path: glade-manifest

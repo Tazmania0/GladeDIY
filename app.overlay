@@ -1,0 +1,47 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include "glade-pins.h"
+/* Common hardware baseline. Node labels are read directly as gpio_dt_spec by
+ * board.c; the application does not use an LED API for trigger/button control.
+ * The MX1508 overlay later overrides trigger electrical flags and adds IN2. */
+/ {
+    glade_io {
+        compatible = "gpio-leds";
+        gl_trigger: trigger { gpios = <&GLADE_TRIGGER_GPIO GLADE_TRIGGER_PIN (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>; };
+        gl_button: button { gpios = <&GLADE_BUTTON_GPIO GLADE_BUTTON_PIN (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; };
+    };
+};
+&uart0 { status = "disabled"; };
+&i2c1 { status = "disabled"; };
+&spi2 { status = "disabled"; };
+&pwm0 { status = "disabled"; };
+/* Initialize the onboard NOR so board.c can explicitly suspend it and send
+ * deep-power-down. Disabling its parent does not disable the child driver. */
+&qspi { status = "okay"; };
+&usbd { status = "disabled"; };
+&wdt0 { status = "okay"; };
+/* Nordic PORT/SENSE events avoid dedicated GPIOTE IN channels for idle inputs. */
+&GLADE_BUTTON_GPIO { sense-edge-mask = <(1 << GLADE_BUTTON_PIN)>; };
+
+/* Keep all deployed flash addresses during the PM -> DTS migration. Ordinary
+ * release UF2s cover code_partition only; storage and Zigbee credentials survive. */
+/delete-node/ &storage_partition;
+&code_partition { reg = <0x27000 0xbd000>; };
+&flash0 {
+    partitions {
+        storage_partition: partition@e4000 {
+            compatible = "zephyr,mapped-partition";
+            label = "storage";
+            reg = <0xe4000 0x8000>;
+        };
+        zboss_nvram: partition@ec000 {
+            compatible = "zephyr,mapped-partition";
+            label = "zboss-nvram";
+            reg = <0xec000 0x4000>;
+        };
+        zboss_product_config: partition@f0000 {
+            compatible = "zephyr,mapped-partition";
+            label = "zboss-product-config";
+            reg = <0xf0000 0x1000>;
+        };
+    };
+};

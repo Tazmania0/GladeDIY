@@ -1,0 +1,12 @@
+#define GLADE_MX1508_WIRING 1
+/* Reuse the IN1/trigger label so both profiles share board code, but replace
+ * OEM open-drain release with real push-pull drive. Button wiring stays common. */
+#include "glade-pins.h"
+&gl_trigger { gpios = <&GLADE_TRIGGER_GPIO GLADE_TRIGGER_PIN GPIO_ACTIVE_HIGH>; };
+/ {
+    glade_io {
+        gl_motor_in2: motor-in2 {
+            gpios = <&GLADE_TRIGGER_GPIO GLADE_MOTOR_IN2_PIN GPIO_ACTIVE_HIGH>;
+        };
+    };
+};

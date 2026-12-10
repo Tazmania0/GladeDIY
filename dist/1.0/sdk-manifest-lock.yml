@@ -1,0 +1,72 @@
+manifest:
+  group-filter:
+  - -babblesim
+  - -bsec
+  - -doc-internal
+  - -dragoon
+  - -find-my
+  - -libmodem
+  - -nrf-802154
+  projects:
+  - name: ncs-zigbee
+    url: https://github.com/nrfconnect/ncs-zigbee
+    revision: bc7863e99cbbe121d8755bc49586e977cd46d032
+  - name: nrf
+    url: https://github.com/nrfconnect/sdk-nrf
+    revision: 99553055607b2e9885fbc80ccd11fa9da81c2df0
+    west-commands: scripts/west-commands.yml
+  - name: zephyr
+    url: https://github.com/nrfconnect/sdk-zephyr
+    revision: bf801e4e3d19e1ffa76164346480cb7734dd2800
+    west-commands: scripts/west-commands.yml
+  - name: mcuboot
+    url: https://github.com/nrfconnect/sdk-mcuboot
+    revision: c1d2d128a001a97db3ccfd66be524c0232094df6
+    path: bootloader/mcuboot
+  - name: mbedtls
+    url: https://github.com/nrfconnect/sdk-mbedtls
+    revision: 4c0c10c7ff9b5d55550e6ff18df728bcdde14537
+    path: modules/crypto/mbedtls
+  - name: oberon-psa-crypto
+    url: https://github.com/nrfconnect/sdk-oberon-psa-crypto
+    revision: be405cf0ee3d346212e88849639d4ead45a28d1f
+    path: modules/crypto/oberon-psa-crypto
+  - name: nrfxlib
+    url: https://github.com/nrfconnect/sdk-nrfxlib
+    revision: d4ce5fe1a7d8af29bc01a4e1ddf5540ef65b6a3b
+  - name: cmsis
+    url: https://github.com/zephyrproject-rtos/cmsis
+    revision: 512cc7e895e8491696b61f7ba8066b4a182569b8
+    path: modules/hal/cmsis
+    groups:
+    - hal
+  - name: cmsis_6
+    url: https://github.com/zephyrproject-rtos/CMSIS_6
+    revision: 30a859f44ef8ab4dc8f84b03ed586fd16ccf9d74
+    path: modules/hal/cmsis_6
+    groups:
+    - hal
+  - name: hal_nordic
+    url: https://github.com/zephyrproject-rtos/hal_nordic
+    revision: 18da0cc9726f8759c627dba3180b3ba9294e433c
+    path: modules/hal/nordic
+    groups:
+    - hal
+  - name: segger
+    url: https://github.com/zephyrproject-rtos/segger
+    revision: 50892fdbcf2f570e67baa72b8894a66b16946f72
+    path: modules/debug/segger
+    groups:
+    - debug
+  - name: tf-psa-crypto
+    url: https://github.com/zephyrproject-rtos/tf-psa-crypto
+    revision: efdf9e209cc3b2c7be93ac81c7c96cd2550bbe27
+    path: modules/crypto/tf-psa-crypto
+    groups:
+    - crypto
+  - name: zcbor
+    url: https://github.com/zephyrproject-rtos/zcbor
+    revision: 9164bd18dcd88ff9d9ef98279501fc1093571017
+    path: modules/lib/zcbor
+  self:
+    path: glade-manifest

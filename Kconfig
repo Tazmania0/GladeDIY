@@ -1,0 +1,151 @@
+mainmenu "Glade native controller"
+source "Kconfig.zephyr"
+# Mutually exclusive hardware selection; OEM stays the backward-compatible
+# default. Pin flags also require the matching build-script devicetree overlay.
+choice GLADE_ACTUATOR
+    prompt "Spray actuator backend"
+    default GLADE_OEM
+config GLADE_OEM
+    bool "Retained OEM board trigger"
+config GLADE_MX1508
+    bool "Direct MX1508 H-bridge"
+endchoice
+# Independent build-time timing values, not persisted/Zigbee attributes. They
+# remain defined for host/common source builds even when the backend is OEM.
+config GLADE_INITIAL_REVERSE_MS
+    int "MX1508 boot positioning reverse (milliseconds; zero disables)"
+    range 0 500
+    default 30
+config GLADE_FORWARD_MS
+    int "MX1508 forward stroke (milliseconds)"
+    range 1 2000
+    default 350
+config GLADE_BRAKE_MS
+    int "MX1508 active brake pause (milliseconds)"
+    range 1 5000
+    default 1250
+config GLADE_REVERSE_MS
+    int "MX1508 reverse return (milliseconds)"
+    range 1 2000
+    default 200
+config GLADE_DIRECTION_DEADTIME_MS
+    int "MX1508 coast time before changing direction (milliseconds)"
+    range 1 100
+    default 10
+config GLADE_MOTOR_MIN_MV
+    int "MX1508 minimum measured supply for a new cycle (millivolts)"
+    range 1800 3300
+    default 2000
+config GLADE_CONFIGURE_TX_POWER
+    bool "Override the SDK Zigbee transmit power"
+    default n
+    help
+      Leave disabled to preserve the SDK-selected radio power used by 0.6.7.
+      Enable to apply GLADE_TX_POWER_DBM to channels 11 through 26.
+      USB diagnostics read driver power after joining in either mode.
+config GLADE_TX_POWER_DBM
+    int "Zigbee transmit power (dBm)"
+    range -40 8
+    default 0
+    help
+      Used only when GLADE_CONFIGURE_TX_POWER is enabled.
+      Set page-0 channels 11 through 26 through the ZBOSS TX power API.
+      The radio maps requests to supported hardware levels. USB logs show
+      the selected driver power after joining. No external power amplifier.
+config GLADE_TEST_MODE
+    bool "Development status LED and logs"
+    default n
+config GLADE_NO_RADIO_DIAGNOSTIC
+    bool "Diagnostic only: do not start the Zigbee stack"
+    default n
+    help
+      Isolate board/controller current from Zigbee operation. USB and logging
+      remain disabled. The device will not communicate with a gateway.
+config GLADE_AWAKE_DIAGNOSTIC
+    bool "USB diagnostic only: keep Zigbee receiver awake"
+    default n
+    depends on (USB_DEVICE_STACK || USB_DEVICE_STACK_NEXT) && LOG
+    help
+      Disable sleepy end-device behavior to isolate parent polling failures.
+      Use USB power for this diagnostic; it is not a battery firmware profile.
+config GLADE_MAC_DIAGNOSTICS
+    bool "Passive MAC transmit/ACK counters for USB investigation"
+    default n
+    depends on LOG
+    help
+      Link wrappers only observe calls and preserve SDK arguments/return values.
+      No binary Zigbee trace library or forced-radio policy is enabled.
+config GLADE_TRIGGER_PULSE_MS
+    int "OEM button released-HIGH pulse (milliseconds)"
+    range 20 2000
+    default 200
+    help
+      The open-drain trigger GPIO (configured in glade-pins.h) normally sinks
+      LOW to inhibit the OEM timer.
+      Release HIGH through the OEM pull-up, then sink LOW to request one spray.
+# Application storage guard only. Do not intercept synchronous ZBOSS NVRAM
+# operations here: doing so would stall network processing during motor runs.
+config GLADE_MOTOR_QUIET_MS
+    int "Application flash holdoff after a spray (milliseconds)"
+    range 1000 30000
+    default 20000
+    help
+      Defer application settings/counter writes during motor activity and
+      for this period after completion, failure, or boot positioning.
+      No motor feedback is wired. Zigbee SDK NVRAM writes are independent.
+config GLADE_OEM_BOOT_SPRAY
+    bool "Count one estimated OEM startup spray per boot"
+    depends on GLADE_OEM
+    default y
+    help
+      The retained Glade OEM board can spray while the MCU button line is
+      released during startup. Account for one assumed spray without emitting
+      a GPIO pulse. Disable for a future direct H-bridge backend or a test
+      board without the OEM startup behavior.
+config GLADE_SHARED_AA_SUPPLY
+    bool "MCU rail tracks a two-alkaline-AA pack"
+    default n
+    help
+      Enable when the NRF supply tracks two alkaline AA cells. The application
+      profile enables this for battery production use. USB VBUS detection and
+      the upper rail threshold suppress the estimate on USB/external power.
+      This measures the NRF pack; it cannot measure a separately powered OEM pack.
+config GLADE_LONG_POLL_MS
+    int "Zigbee long poll interval (milliseconds)"
+    range 1000 5000
+    default 5000
+    help
+      Keep polling below the parent's typical 7.68-second indirect-packet
+      retention time. Both production and USB-debug use this idle interval.
+config GLADE_ACTIVE_POLL_MS
+    int "Maximum poll interval during interview and interaction (milliseconds)"
+    range 100 1000
+    default 1000
+    help
+      Temporarily request this long-poll setting during the finite join or
+      interaction window. SDK turbo polling is adaptive; this setting is
+      not a guarantee of measured over-the-air spacing.
+config GLADE_JOIN_POLL_MS
+    int "Initial join/interview fast-poll window (milliseconds)"
+    range 60000 900000
+    default 300000
+config GLADE_INTERACTIVE_POLL_MS
+    int "Zigbee interaction polling window (milliseconds)"
+    range 15000 180000
+    default 60000
+config GLADE_SUPPLY_VDD
+    bool "Measure MCU supply voltage through internal SAADC VDD input"
+    default n
+    help
+      Report the MCU supply rail as a native Analog Input sensor. This needs no
+      external divider or GPIO. A regulated or USB-powered rail is supply
+      voltage. With USB absent, the two-AA estimate assumes this rail tracks
+      pack voltage below regulation, as measured on the development board.
+config GLADE_AA_VOLTAGE_OFFSET_MV
+    int "AA pack minus MCU rail calibration (millivolts)"
+    range 0 200
+    default 18
+    help
+      Approximate regulator drop for the two alkaline AA battery estimate.
+      Default follows the measured 2.112 V pack versus 2.094 V MCU rail.
+      Not applicable to regulated supplies, Li-ion or NiMH batteries.

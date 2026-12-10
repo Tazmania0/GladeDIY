@@ -1,0 +1,9 @@
+/.sdk-nrf/
+/.test-tools/
+/build*/
+/dist/*
+!/dist/1.0/
+!/dist/glade-1.0-uf2.zip
+!/dist/glade-1.0-uf2.zip.sha256
+__pycache__/
+.pytest_cache/

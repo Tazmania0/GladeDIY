@@ -1,0 +1,128 @@
+{
+  "model": "GL-NRF52840-INT",
+  "manufacturer": "GladeDIY",
+  "profile": 260,
+  "endpoints": {
+    "1": {
+      "device_type": 7,
+      "clusters": {
+        "0": {},
+        "1": {
+          "battery_voltage": 255,
+          "battery_percentage_remaining": 255,
+          "battery_size": 3,
+          "battery_quantity": 2,
+          "battery_rated_voltage": 15
+        },
+        "16": {
+          "description": "Automatic spraying",
+          "present_value": true
+        },
+        "13": {
+          "description": "Spray interval",
+          "min_present_value": 1,
+          "max_present_value": 1440,
+          "resolution": 1,
+          "engineering_units": 72,
+          "present_value": 60,
+          "application_type": 917504
+        },
+        "12": {
+          "description": "Estimated lifetime sprays",
+          "resolution": 1,
+          "engineering_units": 95,
+          "present_value": 1
+        },
+        "15": {
+          "description": "Can registered",
+          "present_value": false
+        }
+      }
+    },
+    "2": {
+      "device_type": 7,
+      "clusters": {
+        "0": {},
+        "16": {
+          "description": "Manual spray",
+          "present_value": false
+        },
+        "13": {
+          "description": "Sprays per can",
+          "min_present_value": 1,
+          "max_present_value": 100000,
+          "resolution": 1,
+          "engineering_units": 95,
+          "present_value": 2400,
+          "application_type": 786432
+        },
+        "12": {
+          "description": "Sprays used (est.)",
+          "resolution": 1,
+          "engineering_units": 95,
+          "present_value": 0
+        },
+        "15": {
+          "description": "Can low",
+          "present_value": false
+        }
+      }
+    },
+    "3": {
+      "device_type": 7,
+      "clusters": {
+        "0": {},
+        "16": {
+          "description": "New can installed",
+          "present_value": false
+        },
+        "12": {
+          "description": "Sprays remaining (est.)",
+          "resolution": 1,
+          "engineering_units": 95,
+          "present_value": null
+        },
+        "15": {
+          "description": "Storage fault",
+          "present_value": false
+        }
+      }
+    },
+    "4": {
+      "device_type": 12,
+      "clusters": {
+        "0": {},
+        "12": {
+          "description": "Can remaining (est.)",
+          "resolution": 1,
+          "engineering_units": 98,
+          "present_value": null
+        }
+      }
+    },
+    "5": {
+      "device_type": 12,
+      "clusters": {
+        "0": {},
+        "12": {
+          "description": "MCU supply voltage",
+          "resolution": 0.01,
+          "engineering_units": 5,
+          "present_value": 3.3
+        }
+      }
+    },
+    "6": {
+      "device_type": 12,
+      "clusters": {
+        "0": {},
+        "12": {
+          "description": "Time since estimated spray",
+          "resolution": 1,
+          "engineering_units": 72,
+          "present_value": 0
+        }
+      }
+    }
+  }
+}

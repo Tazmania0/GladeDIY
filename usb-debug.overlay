@@ -1,0 +1,4 @@
+/* The board already supplies a CDC ACM UART and its console chosen node. */
+/* Enable that existing USB instance only; do not add another UART or change
+ * motor/button pin ownership when combining this overlay with MX1508. */
+&usbd { status = "okay"; };
